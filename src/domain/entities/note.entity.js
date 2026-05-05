@@ -1,4 +1,3 @@
-
 export default class NoteEntity {
     constructor ({ id, title, content, imageUrl, isPrivate, password, userId}) {
         this.id = id;

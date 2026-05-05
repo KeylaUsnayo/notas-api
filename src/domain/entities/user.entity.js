@@ -1,4 +1,3 @@
-
 export default class UserEntity {
     constructor({ id, name, email, password, role }) {
         this.id = id;
