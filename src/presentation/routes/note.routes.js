@@ -64,7 +64,7 @@ const router = Router();
  *         description: Título o contenido faltante
  */
 router.post("/", authMiddleware, upload.single('image'), noteController.createNote);
-router.get("/:id/public", noteController.getNotePublic);
+
 /**
  * @swagger
  * /notes:
@@ -203,5 +203,25 @@ router.delete("/:id", authMiddleware, roleMiddleware(["admin"]), noteController.
  *         description: No se pudo enviar el correo o no es dueño de la nota
  */
 router.post("/:id/share", authMiddleware, noteController.shareNote);
+
+/**
+ * @swagger
+ * /api/v1/notes/{id}/public:
+ *   get:
+ *     summary: Obtener nota pública
+ *     tags: [Notes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *     responses:
+ *       200:
+ *         description: Nota pública
+ *       403:
+ *         description: Nota privada
+ *       404:
+ *         description: Nota no encontrada
+ */
+router.get("/:id/public", noteController.getNotePublic);
 
 export default router;
