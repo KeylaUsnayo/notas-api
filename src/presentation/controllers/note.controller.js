@@ -62,4 +62,15 @@ export default class NoteController {
             res.status(400).json({ error: error.message });
         }
     }
+
+    getNotePublic = async (req, res) => {
+        const { id } = req.params;
+        try {
+            const note = await this.noteService.getNotePublic(id);
+            res.status(200).json(note);
+        } catch (error) {
+            res.status(403).json({ error: error.message });
+        }
+    }
+
 }

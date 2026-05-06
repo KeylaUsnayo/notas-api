@@ -64,7 +64,7 @@ const router = Router();
  *         description: Título o contenido faltante
  */
 router.post("/", authMiddleware, upload.single('image'), noteController.createNote);
-
+router.get("/:id/public", noteController.getNotePublic);
 /**
  * @swagger
  * /notes:
