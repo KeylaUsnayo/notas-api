@@ -14,5 +14,6 @@ const categoryController = new CategoryController(categoryService);
 // rutas
 router.post('/', authMiddleware, categoryController.createCategory);
 router.get('/', authMiddleware, categoryController.getCategoriesByUserId);
-
+router.put('/:id', authMiddleware, categoryController.updateCategory);
+router.delete('/:id', authMiddleware, categoryController.deleteCategory);
 export default router;

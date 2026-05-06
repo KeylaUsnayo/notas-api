@@ -14,4 +14,17 @@ export default class CategoryService {
   async getCategoriesByUser(userId) {
     return await this.categoryRepository.findByUserId(userId);
   }
+
+  async updateCategory(id, data) {
+    if (!data.name) {throw new Error("Name is required");}
+    const category = await this.categoryRepository.update(id, data);
+    if (!category) throw new Error("Category not found");
+    return category;
+  }
+
+  async deleteCategory(id) {
+    const category = await this.categoryRepository.delete(id);
+    if (!category) throw new Error("Category not found");
+    return category;
+  }
 }

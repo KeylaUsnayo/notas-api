@@ -18,5 +18,19 @@ export default class CategoryMySQLRepository {
     async findByUserId(userId) {
         return await CategoryModel.findAll({ where: { userId } });
     }
+
+    async update(id, data) {
+        const category = await CategoryModel.findByPk(id);
+        if (!category) return null;
+        await category.update(data);
+        return category.toJSON();
+    }
+
+    async delete(id) {
+        const category = await CategoryModel.findByPk(id);
+        if (!category) return null;
+        await category.destroy();
+        return true;
+    }
     
 }
